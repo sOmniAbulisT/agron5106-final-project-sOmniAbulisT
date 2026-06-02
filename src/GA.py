@@ -99,6 +99,6 @@ def GA():
     print(f"Total IMDb Score: {best_chromosome.dot(movie_ratings):.1f}")
     print(f"Total Watch Time: {best_chromosome.dot(movie_lengths)} mins (Limit: {MAX_TIME} mins)")
 
-# 執行主程式
+
 if __name__ == "__main__":
     GA()
