@@ -10,9 +10,9 @@ def get_movie(csv_path = "data/raw/tmdb_5000_movies.csv"):
     condition = (df_clean["runtime"] > 0) & (df_clean["vote_average"] > 0) & (df_clean['vote_count'] >= 500)
     df_clean = df_clean[condition].reset_index(drop = True)
 
-    titles = df_clean["title"].values
-    runtimes = df_clean["runtime"].values
-    ratings = df_clean["vote_average"].values
+    titles = df_clean['title'].to_numpy()
+    runtimes = df_clean['runtime'].to_numpy()
+    ratings = df_clean['vote_average'].to_numpy()
 
     return titles, runtimes, ratings
 
