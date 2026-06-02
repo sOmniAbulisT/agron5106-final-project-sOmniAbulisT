@@ -1,24 +1,24 @@
-import pandas as pd 
-import re
+import pandas as pd
+import numpy as np
 
-def clean_duration(duration_str):
-    if pd.isna(duration_str) or "min" not in duration_str:
-        return None
-    
-    match = re.search(r'(\d+)', duration_str)
-    return int(match.group(1)) if match else None
+def get_movie(csv_path = "data/raw/tmdb_5000_movies.csv"):
+    df = pd.read_csv(csv_path)
 
-def main():
-    input_path = "data/raw/netflix_titles.csv"
-    output_path = "data/processed/netflix_cleaned.csv"
+    df_filter = df[["title", "runtime", "vote_average", "vote_count"]]
+    df_clean = df_filter.dropna()
 
-    df = pd.read_csv(input_path)
+    condition = (df_clean["runtime"] > 0) & (df_clean["vote_average"] > 0) & (df_clean['vote_count'] >= 500)
+    df_clean = df_clean[condition].reset_index(drop = True)
 
-    movies = df[df["type"] == "Movie"].copy()
-    movies['duration_min'] = movies['duration'].apply(clean_duration)
+    titles = df_clean["title"].values
+    runtimes = df_clean["runtime"].values
+    ratings = df_clean["vote_average"].values
 
-    movies = movies.dropna(subset=["duration_min"])
-    movies.to_csv(output_path, index = False)
+    return titles, runtimes, ratings
 
 if __name__ == "__main__":
-    main()
+    titles, runtimes, ratings = get_movie()
+    print(f"Data preprocessing completed successfully!")
+    print(f"Total mainstream movies retained: {len(titles)}")
+    if len(titles) > 0:
+        print(f"Example movie: {titles[0]} | Runtime: {runtimes[0]} mins | Rating: {ratings[0]}")
