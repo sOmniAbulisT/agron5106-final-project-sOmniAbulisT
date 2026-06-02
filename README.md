@@ -1,23 +1,29 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/PVizoRUl)
-# Agron5106 Final Project
+# TMDB Movie Recommendation System via Metaheuristics (GA & SA)
 
-# Netflix Weeken Optimizer
+This repository contains the final project for **AGRON 5106 (Computational Skills for Biological Data Analysis)**. The core objective of this project is to model a "Weekend Movie Marathon Recommendation System" as a classic **0-1 Knapsack Problem**. 
 
-## Overview 
-Wwlcome to the **Netflix Weekend Optimizer**
-This project is an algorithmic scheduling engine designed to solve a modern dilemma: *Decision Fatigue*. This tool maximizes user entertainment value (based on IMDb/Rotten Tomatoes scores) within a strict time constraint (your available weekend hours).
+We have implemented two object-oriented, fully decoupled metaheuristic engines: a **Genetic Algorithm (GA)** (population-based) and **Simulated Annealing (SA)** (trajectory-based). Under a strict weekend time constraint of 15 hours (900 minutes), the system efficiently searches through 1,612 real-world TMDB movies to maximize the total accumulated IMDb rating.
 
-## Project Goal
-The core objective is to build an iterative optimization pipeline in Python. The project evaluates different algorithmic approaches to find the optimal global subset of movies/shows.
+This project strictly adheres to modern software engineering best practices, including **Issue-Driven Development (IDD)**, **Feature Branching**, **Test-Driven Development (TDD Practice)**, and automated Continuous Integration (CI) via **GitHub Actions**.
 
-### Development Roadmap (Algorithm Progression)
-- [x] **Week 1:** Project Initialization 
-- [ ] **Week 2:** Simulated Annealing (SA) Implementation
-- [ ] **Week 3:** Genetic Algorithm (GA) Implementation
-- [ ] **Week 4:** Swarm Intelligence 
-- [ ] **Week 5:** Automated Benchmarking & Performance Visualization
+---
 
-## Tech Stack
-* **Language:** Python 3.10+
-* **Core Libraries:** `pandas`, `numpy`
-* **Workflow:** Git, GitHub Actions (for CI/CD testing)
+## Project Directory Structure
+
+```text
+.
+├── data/
+│   └── processed/          # Generated serialized feature matrices (*.npy)
+├── src/
+│   ├── GA.py               # Pure, decoupled Genetic Algorithm engine
+│   ├── SA.py               # Pure, decoupled Simulated Annealing engine
+│   ├── objective.py        # Objective function with crash prevention & hard penalties
+│   └── preprocess.py       # TMDB raw data cleaning, transformation & feature extraction
+├── test/
+│   ├── test_GA.py          # Unit tests for GA operators (Selection, Crossover, Mutation)
+│   ├── test_objective.py   # Unit tests for the objective function & boundary penalties
+│   └── test_preprocess.py  # Unit tests for preprocessing data types & dimensions
+├── main.py                 # Project orchestrator (Unified entry point for benchmarking)
+├── pytest.ini              # Pytest configuration file
+├── requirements.txt        # Project dependency list
+└── README.md               # Project documentation (This file)
