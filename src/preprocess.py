@@ -17,8 +17,15 @@ def get_movie(csv_path = "data/raw/tmdb_5000_movies.csv"):
     return titles, runtimes, ratings
 
 if __name__ == "__main__":
+    import os
+    
     titles, runtimes, ratings = get_movie()
+    
+    os.makedirs("data/processed", exist_ok=True)
+    
+    np.save("data/processed/titles.npy", titles)
+    np.save("data/processed/runtimes.npy", runtimes)
+    np.save("data/processed/ratings.npy", ratings)
+    
     print(f"Data preprocessing completed successfully!")
-    print(f"Total mainstream movies retained: {len(titles)}")
-    if len(titles) > 0:
-        print(f"Example movie: {titles[0]} | Runtime: {runtimes[0]} mins | Rating: {ratings[0]}")
+    print(f"Saved processed arrays to 'data/processed/'")
