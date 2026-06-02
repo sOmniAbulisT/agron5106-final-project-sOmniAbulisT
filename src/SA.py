@@ -43,7 +43,6 @@ def SA(initial, objective, neighbor, ini_temp, alpha, stop_temp, nIter):
         
         history.append(current_cost)
 
-        
         temperature = temperature * alpha 
 
     return best_state, best_cost, history
