@@ -56,23 +56,36 @@ python main.py
 ========================= 1. START GENETIC ALGORITHM =========================
 
 [GA Results] Total Movies Selected: 10
-Total Watch Time: 882.0 mins (Limit: 900 mins)
-Total Optimized Value: 70.90 (Summed Rating)
-Top 3 Selected Movies for Your Weekend Marathon:
-  - Maleficent (97.0 mins) | Rating: 7.0
-  - Kung Fu Panda 2 (91.0 mins) | Rating: 6.7
-  - Lilo & Stitch (85.0 mins) | Rating: 7.1
+Total Watch Time: 897.0 mins (Limit: 900 mins)
+Total Optimized Value: 69.60 (Summed Rating)
+All 10 Selected Movies for Your Weekend Marathon:
+  1. The Croods (98.0 mins) | Rating: 6.8
+  2. Hotel Transylvania 2 (89.0 mins) | Rating: 6.7
+  3. Toy Story (81.0 mins) | Rating: 7.7
+  4. The Waterboy (90.0 mins) | Rating: 5.9
+  5. Spaceballs (96.0 mins) | Rating: 6.7
+  6. The Transporter (92.0 mins) | Rating: 6.6
+  7. In Bruges (107.0 mins) | Rating: 7.4
+  8. Trainspotting (93.0 mins) | Rating: 7.8
+  9. Run Lola Run (81.0 mins) | Rating: 7.2
+  10. Bambi (70.0 mins) | Rating: 6.8
 ============================================================================
 
 ========================= 2. START SIMULATED ANNEALING =========================
 
 [SA Results] Total Movies Selected: 9
-Total Watch Time: 863.0 mins (Limit: 900 mins)
-Total Optimized Value: 64.40 (Summed Rating)
-Top 3 Selected Movies for Your Weekend Marathon:
-  - Brave (93.0 mins) | Rating: 6.7
-  - Kung Fu Panda (90.0 mins) | Rating: 6.9
-  - The Bourne Supremacy (108.0 mins) | Rating: 7.2
+Total Watch Time: 897.0 mins (Limit: 900 mins)
+Total Optimized Value: 59.40 (Summed Rating)
+All 9 Selected Movies for Your Weekend Marathon:
+  1. Prince of Persia: The Sands of Time (116.0 mins) | Rating: 6.2
+  2. WALL·E (98.0 mins) | Rating: 7.8
+  3. The Brothers Grimm (118.0 mins) | Rating: 5.6
+  4. The Pacifier (95.0 mins) | Rating: 5.8
+  5. A Scanner Darkly (100.0 mins) | Rating: 6.8
+  6. The Call (94.0 mins) | Rating: 6.6
+  7. Machete (105.0 mins) | Rating: 6.3
+  8. A Walk to Remember (101.0 mins) | Rating: 7.5
+  9. Bambi (70.0 mins) | Rating: 6.8
 ==============================================================================
 
 ```
