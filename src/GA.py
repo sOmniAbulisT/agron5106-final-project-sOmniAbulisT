@@ -46,24 +46,19 @@ def GA(fitness_function, runtimes, ratings, max_time=900, pop_size=50, max_gen=2
     DIM = len(runtimes)
     CONVERGENCE_TOL = 1e-4
     
-    # 【核心優化 1】高維度最佳突變率設定 (1 / DIM)，避免優化軌跡被突變洗掉
     mutation_rate = 1.0 / DIM  
 
-    # 【核心優化 2】嚴格合法的初始化策略
-    # 初始化一個全 0 矩陣，每個人只隨機填入 2~4 部電影，保證初代總片長絕對不超時
     population = np.zeros((pop_size, DIM))
     for i in range(pop_size):
         num_initial_movies = random.randint(2, 4)
         initial_indices = random.sample(range(DIM), num_initial_movies)
         population[i, initial_indices] = 1
 
-    # 演化主迴圈
     for gen in range(max_gen):
         fitness_scores = np.array([
             fitness_function(ind, runtimes, ratings, max_time) for ind in population
         ])
 
-        # 收斂與早期停止條件
         sf = np.std(fitness_scores)
         if sf <= CONVERGENCE_TOL and np.min(fitness_scores) < 999999.0:
             break
@@ -82,7 +77,6 @@ def GA(fitness_function, runtimes, ratings, max_time=900, pop_size=50, max_gen=2
 
         population = np.array(new_population[:pop_size])
 
-    # 找出最終最佳解
     final_fitness = np.array([
         fitness_function(ind, runtimes, ratings, max_time) for ind in population
     ])

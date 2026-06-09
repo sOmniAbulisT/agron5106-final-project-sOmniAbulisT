@@ -45,9 +45,9 @@ if __name__ == "__main__":
         print(f"\n[GA Results] Total Movies Selected: {len(selected_ga)}")
         print(f"Total Watch Time: {np.sum(runtimes[selected_ga]):.1f} mins (Limit: 900 mins)")
         print(f"Total Optimized Value: {-best_cost_ga:.2f} (Summed Rating)")
-        print("Top 3 Selected Movies for Your Weekend Marathon:")
-        for idx in selected_ga[:3]:
-            print(f"  - {titles[idx]} ({runtimes[idx]} mins) | Rating: {ratings[idx]}")
+        print(f"All {len(selected_ga)} Selected Movies for Your Weekend Marathon:")
+        for i, idx in enumerate(selected_ga, 1):
+            print(f"  {i}. {titles[idx]} ({runtimes[idx]} mins) | Rating: {ratings[idx]}")
         print("=" * 76)
 
     # --------------------------------------------------
@@ -79,7 +79,7 @@ if __name__ == "__main__":
         print(f"\n[SA Results] Total Movies Selected: {len(selected_sa)}")
         print(f"Total Watch Time: {np.sum(runtimes[selected_sa]):.1f} mins (Limit: 900 mins)")
         print(f"Total Optimized Value: {-best_cost_sa:.2f} (Summed Rating)")
-        print("Top 3 Selected Movies for Your Weekend Marathon:")
-        for idx in selected_sa[:3]:
-            print(f"  - {titles[idx]} ({runtimes[idx]} mins) | Rating: {ratings[idx]}")
+        print(f"All {len(selected_sa)} Selected Movies for Your Weekend Marathon:")
+        for i, idx in enumerate(selected_sa, 1):
+            print(f"  {i}. {titles[idx]} ({runtimes[idx]} mins) | Rating: {ratings[idx]}")
         print("=" * 78)
