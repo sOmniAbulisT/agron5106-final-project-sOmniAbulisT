@@ -34,7 +34,7 @@ Ensure you have Python 3.x installed. You will also need the packages listed in 
 
    ```
    python -m venv .venv
-   source venv/bin/activate  # On Windows use: .venv\Scripts\activate
+   source venv/bin/activate
    ```
 
 3. Install the required dependences:
