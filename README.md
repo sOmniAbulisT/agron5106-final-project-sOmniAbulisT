@@ -1,7 +1,8 @@
 # Movie selection to cure choice paralysis
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![WSL](https://img.shields.io/badge/WSL-0a97f5?style=flat&logo=linux&logoColor=white)
+![Bash](https://img.shields.io/badge/Shell-WSL2-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Git](https://img.shields.io/badge/Git-GitHub-F05032?style=flat-square&logo=git&logoColor=white)
 
 ## Overview
 Ever wondered how to build the perfect weekend movie marathon without exceeding your free time? This project solves exactly that. By treating movie selection as a 0-1 Knapsack optimization problem, this tool implements two metaheuristic algorithms—**Genetic Algorithm (GA)** and **Simulated Annealing (SA)**—to maximize the total movie ratings within a strict 900-minute time constraint using data from the TMDb (The Movie Database) dataset.
